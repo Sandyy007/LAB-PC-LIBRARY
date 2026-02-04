@@ -90,7 +90,7 @@ A comprehensive desktop Library Management System featuring a Flutter (Windows) 
 ## 📁 Project Structure
 
 ```
-library_management_system/
+Library-Responsive-Fix/
 ├── flutter_app/                    # Flutter desktop application
 │   ├── lib/
 │   │   ├── main.dart              # App entry point

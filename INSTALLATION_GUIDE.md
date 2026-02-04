@@ -36,7 +36,7 @@
 ## 📁 Project Overview
 
 ```
-library_management_system/
+Library-Responsive-Fix/
 ├── backend/                 # Node.js Express API server
 │   ├── server.js           # Main server file
 │   ├── package.json        # Node.js dependencies
@@ -209,9 +209,7 @@ flutter_app/build/windows/x64/runner/Release/
 2. **Clone and Setup:**
    ```bash
    git clone <your-repo-url>
-   cd library_management_system/backend
-   npm install --production
-   ```
+cd Library-Responsive-Fix/backend
 
 3. **Setup PM2:**
    ```bash

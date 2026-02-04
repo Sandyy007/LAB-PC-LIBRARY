@@ -10,85 +10,85 @@
 		{
 			"label": "Flutter icon regen",
 			"type": "shell",
-			"command": "cd \"D:\\library_management_system\\flutter_app\"; flutter pub get; flutter test tool/generate_windows_icon_test.dart; dart run icons_launcher:create",
+			"command": "cd \"${workspaceFolder}\\flutter_app\"; flutter pub get; flutter test tool/generate_windows_icon_test.dart; dart run icons_launcher:create",
 			"isBackground": false
 		},
 		{
 			"label": "Backend: start",
 			"type": "shell",
-			"command": "$p = Start-Process -FilePath \"node\" -ArgumentList \"server.js\" -WorkingDirectory \"D:\\library_management_system\\backend\" -PassThru; Write-Host \"Backend started. PID=$($p.Id)\"",
+			"command": "$p = Start-Process -FilePath \"node\" -ArgumentList \"server.js\" -WorkingDirectory \"${workspaceFolder}\\backend\" -PassThru; Write-Host \"Backend started. PID=$($p.Id)\"",
 			"isBackground": false
 		},
 		{
 			"label": "Backend: run (foreground)",
 			"type": "shell",
-			"command": "cd \"D:\\library_management_system\\backend\"; node server.js",
+			"command": "cd \"${workspaceFolder}\\backend\"; node server.js",
 			"isBackground": false
 		},
 		{
 			"label": "API smoke test: dashboard + member update",
 			"type": "shell",
-			"command": "cd \"D:\\library_management_system\\backend\"; node tool\\api_smoke_test.js",
+			"command": "cd \"${workspaceFolder}\\backend\"; node tool\\api_smoke_test.js",
 			"isBackground": false
 		},
 		{
 			"label": "Flutter: run (Windows)",
 			"type": "shell",
-			"command": "cd \"D:\\library_management_system\\flutter_app\"; flutter run -d windows",
+			"command": "cd \"${workspaceFolder}\\flutter_app\"; flutter run -d windows",
 			"isBackground": false
 		},
 		{
 			"label": "Flutter: generate icon PNG",
 			"type": "shell",
-			"command": "cd \"D:\\library_management_system\\flutter_app\"; flutter test tool/generate_windows_icon_test.dart -r expanded; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; Get-ChildItem \"assets\\images\\app_icon_1024.png\" | Format-List *",
+			"command": "cd \"${workspaceFolder}\\flutter_app\"; flutter test tool/generate_windows_icon_test.dart -r expanded; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; Get-ChildItem \"assets\\images\\app_icon_1024.png\" | Format-List *",
 			"isBackground": false
 		},
 		{
 			"label": "Flutter: pub get",
 			"type": "shell",
-			"command": "cd \"D:\\library_management_system\\flutter_app\"; flutter pub get",
+			"command": "cd \"${workspaceFolder}\\flutter_app\"; flutter pub get",
 			"isBackground": false
 		},
 		{
 			"label": "Flutter: run icon gen test",
 			"type": "shell",
-			"command": "cd \"D:\\library_management_system\\flutter_app\"; flutter test tool/generate_windows_icon_test.dart -r expanded",
+			"command": "cd \"${workspaceFolder}\\flutter_app\"; flutter test tool/generate_windows_icon_test.dart -r expanded",
 			"isBackground": false
 		},
 		{
 			"label": "Flutter: icon test debug",
 			"type": "shell",
-			"command": "cd \"D:\\library_management_system\\flutter_app\"; flutter test tool/generate_windows_icon_test.dart -r expanded --no-pub; echo DONE; if (Test-Path \"assets\\images\\app_icon_1024.png\") { echo \"PNG exists\" } else { echo \"PNG missing\" }",
+			"command": "cd \"${workspaceFolder}\\flutter_app\"; flutter test tool/generate_windows_icon_test.dart -r expanded --no-pub; echo DONE; if (Test-Path \"assets\\images\\app_icon_1024.png\") { echo \"PNG exists\" } else { echo \"PNG missing\" }",
 			"isBackground": false
 		},
 		{
 			"label": "Flutter: icon test log",
 			"type": "shell",
-			"command": "cd \"D:\\library_management_system\\flutter_app\"; flutter test tool/generate_windows_icon_test.dart -r expanded --no-pub *>&1 | Out-File -FilePath \"build\\icon_test.log\" -Encoding utf8; Get-ChildItem \"build\\icon_test.log\" | Format-List *",
+			"command": "cd \"${workspaceFolder}\\flutter_app\"; flutter test tool/generate_windows_icon_test.dart -r expanded --no-pub *>&1 | Out-File -FilePath \"build\\icon_test.log\" -Encoding utf8; Get-ChildItem \"build\\icon_test.log\" | Format-List *",
 			"isBackground": false
 		},
 		{
 			"label": "Flutter: analyze",
 			"type": "shell",
-			"command": "cd \"D:\\library_management_system\\flutter_app\"; flutter analyze",
+			"command": "cd \"${workspaceFolder}\\flutter_app\"; flutter analyze",
 			"isBackground": false
 		},
 		{
 			"label": "Flutter: analyze (quick)",
 			"type": "shell",
-			"command": "cd \"D:\\library_management_system\\flutter_app\"; flutter analyze",
+			"command": "cd \"${workspaceFolder}\\flutter_app\"; flutter analyze",
 			"isBackground": false
 		},
 		{
 			"label": "Flutter: test",
 			"type": "shell",
-			"command": "cd \"D:\\library_management_system\\flutter_app\"; flutter test -r expanded",
+			"command": "cd \"${workspaceFolder}\\flutter_app\"; flutter test -r expanded",
 			"isBackground": false
 		},
 		{
 			"label": "Flutter: run (Windows, background)",
 			"type": "shell",
-			"command": "cd \"D:\\library_management_system\\flutter_app\"; flutter run -d windows",
+			"command": "cd \"${workspaceFolder}\\flutter_app\"; flutter run -d windows",
 			"isBackground": true,
 			"problemMatcher": [],
 			"group": "test"
@@ -96,21 +96,21 @@
 		{
 			"label": "Flutter: build (Windows)",
 			"type": "shell",
-			"command": "cd \"D:\\library_management_system\\flutter_app\"; flutter build windows",
+			"command": "cd \"${workspaceFolder}\\flutter_app\"; flutter build windows",
 			"isBackground": false,
 			"problemMatcher": []
 		},
 		{
 			"label": "Flutter: run (Windows) [foreground]",
 			"type": "shell",
-			"command": "cd \"D:\\library_management_system\\flutter_app\"; flutter run -d windows",
+			"command": "cd \"${workspaceFolder}\\flutter_app\"; flutter run -d windows",
 			"isBackground": false,
 			"problemMatcher": []
 		},
 		{
 			"label": "Flutter: run (Windows, verbose)",
 			"type": "shell",
-			"command": "cd \"D:\\library_management_system\\flutter_app\"; flutter run -d windows -v",
+			"command": "cd \"${workspaceFolder}\\flutter_app\"; flutter run -d windows -v",
 			"isBackground": false,
 			"problemMatcher": []
 		}

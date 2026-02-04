@@ -10,7 +10,7 @@ const path = require('path');
 const multer = require('multer');
 const fs = require('fs');
 const { parse: parseCsv } = require('csv-parse/sync');
-const xlsx = require('xlsx');
+const ExcelJS = require('exceljs');
 
 // Always resolve .env relative to this file so running from other working directories still works
 require('dotenv').config({ path: path.join(__dirname, '.env') });
@@ -703,11 +703,32 @@ app.post('/api/books/import', importUpload.single('file'), async (req, res) => {
         trim: true,
       });
     } else {
-      const workbook = xlsx.read(req.file.buffer, { type: 'buffer' });
-      const sheetName = workbook.SheetNames?.[0];
-      if (!sheetName) return res.status(400).json({ error: 'No worksheet found in file' });
-      const sheet = workbook.Sheets[sheetName];
-      rows = xlsx.utils.sheet_to_json(sheet, { defval: '', raw: false });
+      const workbook = new ExcelJS.Workbook();
+      await workbook.xlsx.load(req.file.buffer);
+      const worksheet = workbook.worksheets[0];
+      if (!worksheet) return res.status(400).json({ error: 'No worksheet found in file' });
+      // Build headers from first row
+      const headerRow = worksheet.getRow(1);
+      const headers = [];
+      headerRow.eachCell({ includeEmpty: false }, (cell, colNumber) => {
+        headers[colNumber] = String(cell.value ?? '').trim();
+      });
+      rows = [];
+      worksheet.eachRow((row, rowNumber) => {
+        if (rowNumber === 1) return; // skip header
+        const obj = {};
+        row.eachCell({ includeEmpty: true }, (cell, colNumber) => {
+          const header = headers[colNumber] || `col${colNumber}`;
+          let value = cell.value;
+          if (value && typeof value === 'object') {
+            if (value.text !== undefined) value = value.text;
+            else if (value.result !== undefined) value = value.result;
+            else value = String(value);
+          }
+          obj[header] = value ?? '';
+        });
+        rows.push(obj);
+      });
     }
 
     const normalizeKey = (k) => String(k || '')

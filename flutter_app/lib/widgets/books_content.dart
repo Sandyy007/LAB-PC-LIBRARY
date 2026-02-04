@@ -84,10 +84,11 @@ class _BooksContentState extends State<BooksContent> {
     try {
       if (kDebugMode) debugPrint('DEBUG [BooksContent]: Calling loadBooks');
       context.read<BookProvider>().loadBooks().catchError((error) {
-        if (kDebugMode)
+        if (kDebugMode) {
           debugPrint(
             'DEBUG [BooksContent]: Error caught in catchError: $error',
           );
+        }
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
@@ -99,8 +100,9 @@ class _BooksContentState extends State<BooksContent> {
         }
       });
     } catch (e) {
-      if (kDebugMode)
+      if (kDebugMode) {
         debugPrint('DEBUG [BooksContent]: Error in try block: $e');
+      }
     }
   }
 
